@@ -1,0 +1,307 @@
+[
+  {
+    "question": "What is retrieval-augmented generation?",
+    "gold_chunks": [
+      0
+    ]
+  },
+  {
+    "question": "What are the three modules of a RAG system?",
+    "gold_chunks": [
+      12,
+      13
+    ]
+  },
+  {
+    "question": "What is the mathematical formulation of RAG?",
+    "gold_chunks": [
+      15
+    ]
+  },
+  {
+    "question": "What are the four categories in the RAG taxonomy?",
+    "gold_chunks": [
+      1,
+      2,
+      17
+    ]
+  },
+  {
+    "question": "What is query-driven retrieval?",
+    "gold_chunks": [
+      20,
+      21,
+      57
+    ]
+  },
+  {
+    "question": "What is retriever-centric adaptation?",
+    "gold_chunks": [
+      23,
+      101,
+      132
+    ]
+  },
+  {
+    "question": "What is granularity-aware retrieval?",
+    "gold_chunks": [
+      25,
+      26,
+      101
+    ]
+  },
+  {
+    "question": "What is faithfulness-aware decoding?",
+    "gold_chunks": [
+      19,
+      29,
+      30
+    ]
+  },
+  {
+    "question": "What is context compression and utility filtering?",
+    "gold_chunks": [
+      31,
+      71,
+      75
+    ]
+  },
+  {
+    "question": "What is retrieval-guided generation?",
+    "gold_chunks": [
+      19,
+      33,
+      34
+    ]
+  },
+  {
+    "question": "What is iterative or multi-round retrieval?",
+    "gold_chunks": [
+      37,
+      38,
+      80
+    ]
+  },
+  {
+    "question": "What is utility-driven joint optimization?",
+    "gold_chunks": [
+      37,
+      39,
+      40
+    ]
+  },
+  {
+    "question": "What is dynamic retrieval triggering?",
+    "gold_chunks": [
+      41,
+      55,
+      56
+    ]
+  },
+  {
+    "question": "What is noise-adaptive training?",
+    "gold_chunks": [
+      46,
+      47,
+      78
+    ]
+  },
+  {
+    "question": "What is hallucination-aware decoding?",
+    "gold_chunks": [
+      46,
+      48,
+      154
+    ]
+  },
+  {
+    "question": "What is adversarial robustness in RAG?",
+    "gold_chunks": [
+      50,
+      81,
+      95
+    ]
+  },
+  {
+    "question": "What are the five core areas of RAG enhancement?",
+    "gold_chunks": [
+      53
+    ]
+  },
+  {
+    "question": "What is adaptive retrieval?",
+    "gold_chunks": [
+      43,
+      55,
+      88
+    ]
+  },
+  {
+    "question": "What is multi-source retrieval?",
+    "gold_chunks": [
+      34,
+      42,
+      56
+    ]
+  },
+  {
+    "question": "What is query refinement?",
+    "gold_chunks": [
+      21,
+      57,
+      58
+    ]
+  },
+  {
+    "question": "What is hybrid and structured retrieval?",
+    "gold_chunks": [
+      38,
+      40,
+      59
+    ]
+  },
+  {
+    "question": "What are lexical filters in RAG?",
+    "gold_chunks": [
+      64,
+      91
+    ]
+  },
+  {
+    "question": "What is information-theoretic filtering?",
+    "gold_chunks": [
+      64
+    ]
+  },
+  {
+    "question": "What are self-supervised filtering methods?",
+    "gold_chunks": [
+      34,
+      49,
+      66
+    ]
+  },
+  {
+    "question": "What are efficiency enhancements in RAG?",
+    "gold_chunks": [
+      22,
+      67,
+      68
+    ]
+  },
+  {
+    "question": "What is sparse context selection?",
+    "gold_chunks": [
+      22,
+      68,
+      69
+    ]
+  },
+  {
+    "question": "What is inference acceleration?",
+    "gold_chunks": [
+      31,
+      71,
+      75
+    ]
+  },
+  {
+    "question": "What is caching and redundancy reduction?",
+    "gold_chunks": [
+      68,
+      73,
+      75
+    ]
+  },
+  {
+    "question": "What is retrieval faithfulness?",
+    "gold_chunks": [
+      74,
+      131,
+      136
+    ]
+  },
+  {
+    "question": "What are the three areas of robustness enhancement?",
+    "gold_chunks": [
+      77,
+      79,
+      81
+    ]
+  },
+  {
+    "question": "What is noise mitigation?",
+    "gold_chunks": [
+      47,
+      77,
+      78
+    ]
+  },
+  {
+    "question": "What is hallucination reduction?",
+    "gold_chunks": [
+      79,
+      80
+    ]
+  },
+  {
+    "question": "What are security defenses in RAG?",
+    "gold_chunks": [
+      50,
+      81,
+      95
+    ]
+  },
+  {
+    "question": "What are the three key areas of reranking enhancement?",
+    "gold_chunks": [
+      83
+    ]
+  },
+  {
+    "question": "What is adaptive reranking?",
+    "gold_chunks": [
+      83,
+      84,
+      96
+    ]
+  },
+  {
+    "question": "What are unified reranking pipelines?",
+    "gold_chunks": [
+      24,
+      84,
+      85
+    ]
+  },
+  {
+    "question": "What is fusion-based reranking?",
+    "gold_chunks": [
+      21,
+      86,
+      97
+    ]
+  },
+  {
+    "question": "What is the RAG workflow shown in Figure 1?",
+    "gold_chunks": [
+      9
+    ]
+  },
+  {
+    "question": "What is the taxonomy of RAG architectures?",
+    "gold_chunks": [
+      8,
+      16,
+      17
+    ]
+  },
+  {
+    "question": "What are the evaluation dimensions for RAG systems?",
+    "gold_chunks": [
+      62,
+      145,
+      146
+    ]
+  }
+]
