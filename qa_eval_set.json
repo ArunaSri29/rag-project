@@ -1,0 +1,212 @@
+[
+  {
+    "question": "What is retrieval-augmented generation?",
+    "ground_truth": "Retrieval-Augmented Generation (RAG) is a powerful paradigm that enhances large language models by conditioning generation on external evidence retrieved at inference time.",
+    "gold_chunks": [
+      0
+    ]
+  },
+  {
+    "question": "What limitations of parametric knowledge does RAG address?",
+    "ground_truth": "RAG addresses critical limitations of parametric knowledge storage, such as factual inconsistency and domain inflexibility.",
+    "gold_chunks": [
+      1
+    ]
+  },
+  {
+    "question": "What new challenges does RAG introduce?",
+    "ground_truth": "RAG introduces new challenges in retrieval quality, grounding fidelity, pipeline efficiency, and robustness against noisy or adversarial inputs.",
+    "gold_chunks": [
+      1
+    ]
+  },
+  {
+    "question": "What are the four architectural categories in the RAG taxonomy?",
+    "ground_truth": "The taxonomy categorizes RAG architectures into retriever-centric, generator-centric, hybrid, and robustness-oriented designs.",
+    "gold_chunks": [
+      17
+    ]
+  },
+  {
+    "question": "What are the three modules of a RAG system?",
+    "ground_truth": "A RAG system consists of three modules: a Query Encoder, a Retriever, and a Generator.",
+    "gold_chunks": [
+      12
+    ]
+  },
+  {
+    "question": "What does the Query Encoder do in a RAG system?",
+    "ground_truth": "The Query Encoder encodes the input into a query representation q, which is used to retrieve relevant documents, either via a neural encoder or a rule-based template.",
+    "gold_chunks": [
+      13
+    ]
+  },
+  {
+    "question": "What does the Retriever do in a RAG system?",
+    "ground_truth": "Given the query q, the Retriever fetches a ranked list of documents d1, d2, ..., dk from a corpus C using sparse (e.g., BM25), dense (e.g., DPR), hybrid, or generative retrievers.",
+    "gold_chunks": [
+      13
+    ]
+  },
+  {
+    "question": "What does the Generator do in a RAG system?",
+    "ground_truth": "The Generator conditions on the input x and the retrieved documents di to produce the final output y, typically using a pretrained transformer model such as T5, BART, or GPT.",
+    "gold_chunks": [
+      13
+    ]
+  },
+  {
+    "question": "What is the mathematical formulation of RAG generation?",
+    "ground_truth": "RAG models the conditional distribution P(y|x) = sum over d in C of P(y|x,d) * P(d|x), approximated by retrieving the top-k documents.",
+    "gold_chunks": [
+      14
+    ]
+  },
+  {
+    "question": "What is query-driven retrieval?",
+    "ground_truth": "Query-driven retrieval focuses on refining and structuring user intent before retrieval through decomposition, rewriting, generative reformulation, and structured priors (e.g., RQ-RAG, GMR, RAG-Fusion, KRAGEN).",
+    "gold_chunks": [
+      20
+    ]
+  },
+  {
+    "question": "What is retriever-centric adaptation?",
+    "ground_truth": "Retriever-centric adaptation modifies the retriever itself through architectural enhancements or task-specific learning, including Re2G, SimRAG, RankRAG, uRAG, ToolRerank, and SEER.",
+    "gold_chunks": [
+      23
+    ]
+  },
+  {
+    "question": "What is granularity-aware retrieval?",
+    "ground_truth": "Granularity-aware retrieval optimizes the unit of retrieval from full documents to fine-grained segments, exemplified by LongRAG, FILCO, and the Sufficient Context analysis framework.",
+    "gold_chunks": [
+      25
+    ]
+  },
+  {
+    "question": "What is faithfulness-aware decoding?",
+    "ground_truth": "Faithfulness-aware decoding embeds mechanisms for self-reflection, verification, or correction during generation, such as SELF-RAG, SelfMem, and INFO-RAG.",
+    "gold_chunks": [
+      29
+    ]
+  },
+  {
+    "question": "What is context compression and utility filtering?",
+    "ground_truth": "Context compression and utility filtering optimize retrieval inputs into denser or more structured forms to address context window limitations, including FiD-Light, xRAG, RAE, GenRT, and information bottleneck filtering.",
+    "gold_chunks": [
+      31
+    ]
+  },
+  {
+    "question": "What is retrieval-guided generation?",
+    "ground_truth": "Retrieval-guided generation modulates generation based on retrieval metadata, task-specific cues, or agentic decision-making, exemplified by AU-RAG, RAG-Ex, R2AG, and Confidence-Calibrated RAG.",
+    "gold_chunks": [
+      33
+    ]
+  },
+  {
+    "question": "What is iterative or multi-round retrieval?",
+    "ground_truth": "Iterative or multi-round retrieval interleaves retrieval and generation across multiple reasoning steps for evidence refinement, including IM-RAG, GenGround, and G-Retriever.",
+    "gold_chunks": [
+      38
+    ]
+  },
+  {
+    "question": "What is utility-driven joint optimization?",
+    "ground_truth": "Utility-driven joint optimization aligns retriever outputs with downstream generation utility through joint objectives or reinforcement learning, including Stochastic RAG, M-RAG, and MedGraphRAG.",
+    "gold_chunks": [
+      39
+    ]
+  },
+  {
+    "question": "What is dynamic retrieval triggering?",
+    "ground_truth": "Dynamic retrieval triggering controls when and how to retrieve based on generation uncertainty, task complexity, or intermediate outputs, including DRAGIN, FLARE, SELF-ROUTE, AU-RAG, TA-ARE, and CRAG.",
+    "gold_chunks": [
+      41
+    ]
+  },
+  {
+    "question": "What is noise-adaptive training?",
+    "ground_truth": "Noise-adaptive training makes RAG outputs resilient to degraded or spurious input evidence by training under perturbed, irrelevant, or misleading contexts, such as RAAT and Bottleneck Noise Filtering.",
+    "gold_chunks": [
+      46
+    ]
+  },
+  {
+    "question": "What is hallucination-aware decoding?",
+    "ground_truth": "Hallucination-aware decoding introduces decoding-time constraints or architectures to enforce grounding, including RAGTruth benchmarks, executable templates, RAG-Ex, and Confidence-Calibrated RAG.",
+    "gold_chunks": [
+      48
+    ]
+  },
+  {
+    "question": "What is adversarial robustness and security in RAG?",
+    "ground_truth": "Adversarial robustness and security address vulnerabilities where adversarially poisoned passages act as semantic backdoors, as demonstrated by BadRAG and TrojanRAG.",
+    "gold_chunks": [
+      50
+    ]
+  },
+  {
+    "question": "What are the five core areas of RAG enhancement?",
+    "ground_truth": "The five core areas of optimization are retrieval, filtering, efficiency, robustness, and reranking.",
+    "gold_chunks": [
+      53
+    ]
+  },
+  {
+    "question": "What is adaptive retrieval?",
+    "ground_truth": "Adaptive retrieval dynamically adjusts when to retrieve based on model uncertainty or predictive confidence, using methods like TA-ARE, DRAGIN, and FLARE.",
+    "gold_chunks": [
+      55
+    ]
+  },
+  {
+    "question": "What is multi-source retrieval?",
+    "ground_truth": "Multi-source retrieval targets adaptability across evolving corpora or specialized domains, exemplified by AU-RAG and SimRAG.",
+    "gold_chunks": [
+      56
+    ]
+  },
+  {
+    "question": "What is query refinement in RAG retrieval enhancement?",
+    "ground_truth": "Query refinement modifies ambiguous or underspecified queries to enhance retrieval relevance, using techniques like RQ-RAG and R2AG.",
+    "gold_chunks": [
+      57
+    ]
+  },
+  {
+    "question": "What are hybrid and structured retrieval approaches?",
+    "ground_truth": "Hybrid and structured retrieval integrates unstructured and structured sources, including M-RAG, KRAGEN, Dual-Pathway KG-RAG, Graph RAG, Customer Service QA, and Doan et al.'s lightweight hybrid strategy.",
+    "gold_chunks": [
+      59
+    ]
+  },
+  {
+    "question": "What are lexical filters in RAG?",
+    "ground_truth": "Lexical filters such as FILCO apply word overlap and statistical relevance scoring (STRINC and CXMI metrics), removing low-relevance passages and reducing hallucinations by up to 64% while improving EM by +8.6.",
+    "gold_chunks": [
+      64
+    ]
+  },
+  {
+    "question": "What is information-theoretic filtering?",
+    "ground_truth": "Information-theoretic methods like IB Filtering use the information bottleneck framework to retain only high-utility input features while discarding noise, improving EM by +3.2 with a 2.5% compression ratio.",
+    "gold_chunks": [
+      64
+    ]
+  },
+  {
+    "question": "What are self-supervised filtering methods?",
+    "ground_truth": "Self-supervised methods like SEER and RAG-Ex use internal feedback signals to filter noisy retrievals; SEER improves F1 by 13.5% with a 9.25x context length reduction, and RAG-Ex aligns with human-assessed faithfulness 76.9% of the time.",
+    "gold_chunks": [
+      66
+    ]
+  },
+  {
+    "question": "What are the three key areas of reranking enhancement?",
+    "ground_truth": "Reranking enhancement advances across three key areas: adaptive reranking, unified pipelines, and fusion-based reranking.",
+    "gold_chunks": [
+      83
+    ]
+  }
+]
