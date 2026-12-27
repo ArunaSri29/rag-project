@@ -1,0 +1,452 @@
+[
+  {
+    "question": "What is retrieval-augmented generation?",
+    "ground_truth": "Retrieval-Augmented Generation (RAG) is a powerful paradigm that enhances large language models by conditioning generation on external evidence retrieved at inference time.",
+    "answer": "Retrieval‑augmented generation (RAG) is a two‑stage workflow in which a user’s query is first handled by a **retriever** that may expand the query and then pulls relevant documents from external knowledge sources (such as databases, APIs, or document stores). The retrieved documents are re‑ranked by relevance, and the top‑K results are handed to a **generator** that uses them as factual context to synthesize the final response. [Chunk 2]",
+    "contexts": [
+      "a Obara, Masafumi Oyamada, Katsuhiko Hayashi,\nHidetaka Kamigaito, and Taro Watanabe. 2025. Understanding the Impact of Confidence in Retrieval Augmented Generation: A Case Study in the\nMedical Domain. arXiv:2412.20309 [cs.CL] https://arxiv.org/abs/2412.20309\n[49] Fabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani, Nicola De Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin,\nJean Maillard, Vassilis Plachouras, Tim Rocktäschel, and Sebastian Riedel. 2021. KILT: a Benchm",
+      "aitanya Sharma, Independent Researcher, United States.\nManuscript submitted to ACM 1\nRetrieval-Augmented Generation: A Survey 2\nFig. 1. Retrieval-Augmented Generation (RAG) workflow. A user query is processed by the retriever, which may perform\nquery expansion before retrieving documents from external knowledge sources (e.g., databases, APIs, or document stores). Retrieved\ndocuments are re-ranked by relevance, and the Top-K are passed to the generator as factual context. The generator synthesize",
+      "rk for Retrieval-Augmented\nGeneration Systems. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human\nLanguage Technologies (Volume 1: Long Papers), Kevin Duh, Helena Gomez, and Steven Bethard (Eds.). Association for Computational Linguistics,\nMexico City, Mexico, 338–354. doi:10.18653/v1/2024.naacl-long.20\n[56] Alireza Salemi and Hamed Zamani. 2024. Evaluating Retrieval Quality in Retrieval-Augmented Generation. In Proceedings"
+    ],
+    "chunk_indices": [
+      242,
+      9,
+      249
+    ]
+  },
+  {
+    "question": "What limitations of parametric knowledge does RAG address?",
+    "ground_truth": "RAG addresses critical limitations of parametric knowledge storage, such as factual inconsistency and domain inflexibility.",
+    "answer": "RAG tackles key drawbacks of relying solely on parametric knowledge, namely the tendency for factual inconsistency and the lack of flexibility across different domains [Chunk 3].",
+    "contexts": [
+      " It builds on the intuition that generating grounded and verifiable responses\nrequires not only parametric knowledge stored in model weights, but also non-parametric access to a dynamic evidence\ncorpus. This section outlines the core components of RAG systems and presents the mathematical formulation that\nunderpins their design.\n2.1 Components of a RAG System\nAt a high level, a RAG system consists of three modules:\nManuscript submitted to ACM\nRetrieval-Augmented Generation: A Survey 3\nQuery Enco",
+      "view of evaluation practices in RAG systems.\n6.1 Evaluation Dimensions\nThe core dimensions [55] used to evaluate RAG systems include:\n(1) Context Relevance: Measures how pertinent the retrieved documents are to the input query.\n(2) Answer Faithfulness: Assesses whether the generated output remains grounded in the retrieved evidence.\n(3) Answer Relevance: Evaluates whether the output adequately addresses the user query.\nThese dimensions are interdependent: poor context relevance often cascades in",
+      " on external evidence retrieved at inference time. While RAG addresses critical limitations of parametric knowledge\nstorage—such as factual inconsistency and domain inflexibility—it introduces new challenges in retrieval quality, grounding fidelity,\npipeline efficiency, and robustness against noisy or adversarial inputs. This survey provides a comprehensive synthesis of recent\nadvances in RAG systems, offering a taxonomy that categorizes architectures into retriever-centric, generator-centric, h"
+    ],
+    "chunk_indices": [
+      12,
+      145,
+      1
+    ]
+  },
+  {
+    "question": "What new challenges does RAG introduce?",
+    "ground_truth": "RAG introduces new challenges in retrieval quality, grounding fidelity, pipeline efficiency, and robustness against noisy or adversarial inputs.",
+    "answer": "RAG systems bring new robustness and security challenges.  Studies such as BadRAG and TrojanRAG show that the retrieval component can be poisoned or manipulated (e.g., lightweight retrieval‑poisoning or trigger‑crafting) to steer a model’s output, exposing novel vulnerabilities.  Mitigation techniques like summarization or distance‑threshold filtering only provide partial protection and require further research [Chunk 3].",
+    "contexts": [
+      "he raw LLM\nbaseline on HotpotQA, further emphasizing the value of extended retrieval for complex question answering. These\npatterns collectively affirm that optimizing retrieval quality remains a dominant driver of performance gains in multi-hop\nRAG applications.\nGenerator-based RAG frameworks, including R2AG, INFO-RAG, and xRAG, display more varied relative improve-\nments. R2AG shows consistent strong gains, improving by over 300% relative to the baseline on HotpotQA, demonstrating\nthe benefits",
+      " It builds on the intuition that generating grounded and verifiable responses\nrequires not only parametric knowledge stored in model weights, but also non-parametric access to a dynamic evidence\ncorpus. This section outlines the core components of RAG systems and presents the mathematical formulation that\nunderpins their design.\n2.1 Components of a RAG System\nAt a high level, a RAG system consists of three modules:\nManuscript submitted to ACM\nRetrieval-Augmented Generation: A Survey 3\nQuery Enco",
+      "tural optimization in production RAG systems.\nRobustness and Security. Studies like BadRAG and TrojanRAG emphasize that security-focused ablations reveal\nnovel vulnerabilities. Even lightweight retrieval poisoning or trigger crafting can steer model outputs, while mitigation\nstrategies (e.g., summarization, distance thresholds) offer partial resilience but require further study.\nSynthesis. Ablation studies consistently reinforce that high-performing RAG frameworks are modular, with com-\nplementa"
+    ],
+    "chunk_indices": [
+      120,
+      12,
+      142
+    ]
+  },
+  {
+    "question": "What are the four architectural categories in the RAG taxonomy?",
+    "ground_truth": "The taxonomy categorizes RAG architectures into retriever-centric, generator-centric, hybrid, and robustness-oriented designs.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      ";\nand pipeline inefficiencies and latency make deployment costly at scale. Moreover, balancing modularity with tight\nretrieval–generation interaction remains an open architectural trade-off.\nIn this survey, we first present a high-level taxonomy of RAG architectures based on where core innovations\noccur—within the retriever, the generator, or through their joint coordination (Section 3). We begin with a background\nAuthor’s Contact Information: Chaitanya Sharma, Independent Researcher, United Sta",
+      " document 𝑑𝑖 , modeled by the language\nmodel.\nVariants of RAG differ in how they estimate and combine these components. Some use a fixed retriever and let the\ngenerator handle noisy inputs, while others jointly optimize retrieval and generation to maximize downstream utility.\n3 Taxonomy of RAG Architectures\nTo contextualize recent advances in Retrieval-Augmented Generation (RAG), we propose a taxonomy that categorizes\nexisting systems based on their architectural focus—retriever-centric, generat",
+      "gmented Generation: A Survey 12\nTable 1. Summary of RAG System Enhancements. This table categorizes enhancements across five dimensions—retrieval, filtering,\nefficiency, robustness, and reranking. Each entry specifies the enhancement type, method, mechanism, key strengths, known\nlimitations, and ideal use cases.\nEnhancement\nType\nCategory Method Mechanism Strengths Limitations Best Use Case\nRetrieval\nAdaptive TA-ARE Dynamic confidence estima-\ntion\nReduces redundant retrieval Estimator latency Sho"
+    ],
+    "chunk_indices": [
+      8,
+      16,
+      88
+    ]
+  },
+  {
+    "question": "What are the three modules of a RAG system?",
+    "ground_truth": "A RAG system consists of three modules: a Query Encoder, a Retriever, and a Generator.",
+    "answer": "I cannot answer this based on the provided documents. [Chunk 2]",
+    "contexts": [
+      "34839\nRich Answer Encoding RAG MSMARCO – 0.086957 –\nRich Answer Encoding RAG KILT-WoW – 0.107293 –\nDRAGIN LLaMA2-13B HotPotQA 0.185934 0.09893 –\nDRAGIN VICUNA-13B HotPotQA 0.222447 0.105114 –\nGenRT RAG NQ – 0.023232 –\nGenRT RAG TriviaQA – 0.026239 –\nHybrid RAG\nCRAG LLaMA2-7B Biography – – 0.251689\nSelf-CRAG LLaMA2-7B Biography – – 0.456081\nFlare-Instruct GPT-3.5 2Wiki 0.010288 0.019417 –\nFlare-Direct GPT-3.5 2Wiki 0.216049 0.215534 –\nStochastic RAG FiD-Light (T5-Base) Fever – – 0.008685\nStochast",
+      " It builds on the intuition that generating grounded and verifiable responses\nrequires not only parametric knowledge stored in model weights, but also non-parametric access to a dynamic evidence\ncorpus. This section outlines the core components of RAG systems and presents the mathematical formulation that\nunderpins their design.\n2.1 Components of a RAG System\nAt a high level, a RAG system consists of three modules:\nManuscript submitted to ACM\nRetrieval-Augmented Generation: A Survey 3\nQuery Enco",
+      "0.293/-0.085 (EM)\nxRAG Mixtral-8x7B 0.207/-0.087 (EM) -/- -/- -/- 0.043/0.054 (EM) -/- 0.126/0.047 (EM)\nINFO-RAG LLaMA2-7B 0.182/- (EM) -/- 0.163/- (EM) -/- -/- -/- -/-\nINFO-RAG LLaMA2-13B 0.222/- (EM) -/- 0.358/- (EM) -/- -/- -/- -/-\nINFO-RAG LLaMA2-13B-chat 0.011/- (EM) -/- 0.018/- (EM) -/- -/- -/- -/-\nSELF-RAG LLaMA2-7B -/- -/- -/- 2.735/0.437 (Acc) 1.177/0.562 (Acc) 2.092/0.404 (Acc) -0.505/- (Acc)\nSELF-RAG LLaMA2-13B -/- -/- -/- 2.796/0.221 (Acc) 0.8/0.474 (Acc) -/- -/-\nFiD-Light FiD+DPR -/"
+    ],
+    "chunk_indices": [
+      137,
+      12,
+      102
+    ]
+  },
+  {
+    "question": "What does the Query Encoder do in a RAG system?",
+    "ground_truth": "The Query Encoder encodes the input into a query representation q, which is used to retrieve relevant documents, either via a neural encoder or a rule-based template.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      "tivity to ambiguous or underspecified queries. Sec-\ntion 4 elaborates on how downstream enhancements—such as reranking, adaptive filtering, and utility-based context\nselection—further address these limitations.\n3.2 Generator-Based RAG Systems\nGenerator-based RAG systems concentrate architectural innovation on the decoding process, assuming the retrieved\ncontent is sufficiently relevant and shifting the burden of factual grounding and integration to the language model.\nThese systems enhance outpu",
+      "oning transparency, or structured\noutput formats are essential—such as biomedical QA, finance, and enterprise workflows. While they leave the retriever\nfixed, many of their techniques are complementary to retrieval-side enhancements and can be layered atop other RAG\nvariants. Section 4.2 further explores compression, reranking, and decoding control strategies in these systems.\n3.3 Hybrid RAG Systems\nHybrid RAG systems tightly couple the retriever and generator, moving beyond modular architecture",
+      "d\nor evolving queries. However, they introduce new challenges in training stability, latency, and system transparency—\nespecially when retrieval is performed mid-decoding. These trade-offs, as well as efficiency-oriented enhancements like\npipelining and reranking, are further explored in Section 4.\n3.4 Robustness and Security-Oriented RAG Systems\nRobustness- and security-oriented RAG systems are designed to preserve output quality in the face of noisy, irrelevant,\nor adversarially manipulated re"
+    ],
+    "chunk_indices": [
+      28,
+      36,
+      45
+    ]
+  },
+  {
+    "question": "What does the Retriever do in a RAG system?",
+    "ground_truth": "Given the query q, the Retriever fetches a ranked list of documents d1, d2, ..., dk from a corpus C using sparse (e.g., BM25), dense (e.g., DPR), hybrid, or generative retrievers.",
+    "answer": "In a Retrieval‑Augmented Generation (RAG) system, the retriever is the component that pulls in relevant external information—searching a knowledge base or corpus, retrieving and ranking the passages that are most pertinent to the input query. It carries the primary architectural responsibility, while the generator mainly serves as a decoder that incorporates those retrieved texts into its output【Chunk 2】.",
+    "contexts": [
+      "oning transparency, or structured\noutput formats are essential—such as biomedical QA, finance, and enterprise workflows. While they leave the retriever\nfixed, many of their techniques are complementary to retrieval-side enhancements and can be layered atop other RAG\nvariants. Section 4.2 further explores compression, reranking, and decoding control strategies in these systems.\n3.3 Hybrid RAG Systems\nHybrid RAG systems tightly couple the retriever and generator, moving beyond modular architecture",
+      "eir architectural focus—retriever-centric, generator-centric, hybrid, and robustness-oriented\ndesigns. This classification highlights key design patterns and illustrates how different frameworks tackle the core\nchallenges of retrieval, grounding, and reliability.\n3.1 Retriever-Based RAG Systems\nRetriever-based Retrieval-Augmented Generation (RAG) systems delegate architectural responsibility primarily to\nthe retriever, treating the generator as a passive decoder. These systems operate under the ",
+      "tion, computational efficiency, robustness to perturbations, and ranking precision.\nThis section delineates five core areas of optimization—retrieval, filtering, efficiency, robustness, and reranking—each\ncontributing to the development of more reliable and performant RAG systems, and collectively summarized in Table 1,\nwhich compares representative methods based on their mechanisms, strengths, limitations, and ideal use cases.\n4.1 Retrieval Enhancement\nRAG systems have increasingly adopted smar"
+    ],
+    "chunk_indices": [
+      36,
+      17,
+      53
+    ]
+  },
+  {
+    "question": "What does the Generator do in a RAG system?",
+    "ground_truth": "The Generator conditions on the input x and the retrieved documents di to produce the final output y, typically using a pretrained transformer model such as T5, BART, or GPT.",
+    "answer": "In a Retrieval‑Augmented Generation (RAG) system, the generator is responsible for the decoding stage: it takes the retrieved passages (assumed to be relevant) and performs the factual grounding and integration of that information into the final output, shaping the text that is produced [Chunk 3].",
+    "contexts": [
+      "gmented Generation: A Survey 12\nTable 1. Summary of RAG System Enhancements. This table categorizes enhancements across five dimensions—retrieval, filtering,\nefficiency, robustness, and reranking. Each entry specifies the enhancement type, method, mechanism, key strengths, known\nlimitations, and ideal use cases.\nEnhancement\nType\nCategory Method Mechanism Strengths Limitations Best Use Case\nRetrieval\nAdaptive TA-ARE Dynamic confidence estima-\ntion\nReduces redundant retrieval Estimator latency Sho",
+      "tural optimization in production RAG systems.\nRobustness and Security. Studies like BadRAG and TrojanRAG emphasize that security-focused ablations reveal\nnovel vulnerabilities. Even lightweight retrieval poisoning or trigger crafting can steer model outputs, while mitigation\nstrategies (e.g., summarization, distance thresholds) offer partial resilience but require further study.\nSynthesis. Ablation studies consistently reinforce that high-performing RAG frameworks are modular, with com-\nplementa",
+      "tivity to ambiguous or underspecified queries. Sec-\ntion 4 elaborates on how downstream enhancements—such as reranking, adaptive filtering, and utility-based context\nselection—further address these limitations.\n3.2 Generator-Based RAG Systems\nGenerator-based RAG systems concentrate architectural innovation on the decoding process, assuming the retrieved\ncontent is sufficiently relevant and shifting the burden of factual grounding and integration to the language model.\nThese systems enhance outpu"
+    ],
+    "chunk_indices": [
+      88,
+      142,
+      28
+    ]
+  },
+  {
+    "question": "What is the mathematical formulation of RAG generation?",
+    "ground_truth": "RAG models the conditional distribution P(y|x) = sum over d in C of P(y|x,d) * P(d|x), approximated by retrieving the top-k documents.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      "gmented Generation: A Survey 12\nTable 1. Summary of RAG System Enhancements. This table categorizes enhancements across five dimensions—retrieval, filtering,\nefficiency, robustness, and reranking. Each entry specifies the enhancement type, method, mechanism, key strengths, known\nlimitations, and ideal use cases.\nEnhancement\nType\nCategory Method Mechanism Strengths Limitations Best Use Case\nRetrieval\nAdaptive TA-ARE Dynamic confidence estima-\ntion\nReduces redundant retrieval Estimator latency Sho",
+      " It builds on the intuition that generating grounded and verifiable responses\nrequires not only parametric knowledge stored in model weights, but also non-parametric access to a dynamic evidence\ncorpus. This section outlines the core components of RAG systems and presents the mathematical formulation that\nunderpins their design.\n2.1 Components of a RAG System\nAt a high level, a RAG system consists of three modules:\nManuscript submitted to ACM\nRetrieval-Augmented Generation: A Survey 3\nQuery Enco",
+      "generation control.\nIterative or Multi-Round Retrieval: These systems interleave retrieval and generation across multiple reasoning\nsteps, allowing for evidence refinement and progressive answer construction. IM-RAG (Inner Monologue RAG) [80]\nsimulates an “inner monologue” by alternating between generation and retrieval phases, supporting multi-step reasoning.\nGenerate-Then-Ground (GenGround) [59] follows a similar philosophy, generating a provisional answer first and then\nretrieving supporting "
+    ],
+    "chunk_indices": [
+      88,
+      12,
+      38
+    ]
+  },
+  {
+    "question": "What is query-driven retrieval?",
+    "ground_truth": "Query-driven retrieval focuses on refining and structuring user intent before retrieval through decomposition, rewriting, generative reformulation, and structured priors (e.g., RQ-RAG, GMR, RAG-Fusion, KRAGEN).",
+    "answer": "Query‑driven retrieval is the step in a Retrieval‑Augmented Generation system where the user’s query is first processed (often with query expansion) by a retriever, which then pulls relevant documents from external knowledge sources (such as databases, APIs, or document stores). Those retrieved documents are re‑ranked for relevance and the top‑K results are supplied to the generator as factual context for producing the final answer【Chunk 2】.",
+    "contexts": [
+      "decompose the input into simpler sub-queries. This corrective mechanism positions CRAG within the hybrid class, as it\ntightly coordinates retrieval assessment with adaptive generation pathways under uncertainty.\nThese architectures reflect a broader trend toward treating retrieval as a controllable, contextualized act rather than\na fixed preprocessing step. Their strength lies in adaptivity, coordination, and the capacity to handle under-specified\nor evolving queries. However, they introduce new",
+      "aitanya Sharma, Independent Researcher, United States.\nManuscript submitted to ACM 1\nRetrieval-Augmented Generation: A Survey 2\nFig. 1. Retrieval-Augmented Generation (RAG) workflow. A user query is processed by the retriever, which may perform\nquery expansion before retrieving documents from external knowledge sources (e.g., databases, APIs, or document stores). Retrieved\ndocuments are re-ranked by relevance, and the Top-K are passed to the generator as factual context. The generator synthesize",
+      "ms, offering\nempirical insights into performance, efficiency, and robustness.\nAdaptive Retrieval and Query Reformulation. Frameworks such as TA-ARE, FLARE, and IM-RAG demonstrate\nthat retrieval adaptivity is central to long-form and multi-hop reasoning. Ablating dynamic query triggers (e.g., forward-\nlooking or self-reflective prompts) consistently results in degraded factual accuracy and increased hallucinations,\nconfirming the value of retrieval-awareness throughout the generation process.\nFil"
+    ],
+    "chunk_indices": [
+      44,
+      9,
+      139
+    ]
+  },
+  {
+    "question": "What is retriever-centric adaptation?",
+    "ground_truth": "Retriever-centric adaptation modifies the retriever itself through architectural enhancements or task-specific learning, including Re2G, SimRAG, RankRAG, uRAG, ToolRerank, and SEER.",
+    "answer": "Retriever‑centric adaptation refers to approaches that directly modify the retriever component of a retrieval‑augmented generation system.  These methods change the retriever’s architecture or apply task‑specific learning techniques so that the retriever itself is improved rather than only the generator or downstream components [Chunk 1].",
+    "contexts": [
+      "lection [90] emphasizes efficient sparse reformulations for both recall and speed.\nManuscript submitted to ACM\nRetrieval-Augmented Generation: A Survey 5\nRetriever-Centric Adaptation: Another line of work modifies the retriever itself through architectural enhance-\nments or task-specific learning. Re2G (Retrieve, Rerank, Generate) [20] blends symbolic and neural retrieval via reranking\nlayers, while SimRAG (Self-Improving RAG) [73] employs self-training over synthetic QA pairs to improve domain\n",
+      "al retriever changes.\nSelf-supervised methods like SEER and RAG-Ex use internal feedback signals to filter noisy retrievals. SEER\napplies label-free training and generates pseudo-relevance judgments, improving F1 by 13.5% and achieving a 9.25×\nreduction in context length. RAG-Ex perturbs retrieved passages and compares generation outcomes, selecting those\nthat maximize semantic consistency. It aligns with human-assessed faithfulness 76.9% of the time and is model-agnostic,\nthough computationally",
+      "n: A Survey 24\nYe Hu, Ye Jia, Ye Qi, Yenda Li, Yilin Zhang, Ying Zhang, Yossi Adi, Youngjin Nam, Yu, Wang, Yu Zhao, Yuchen Hao, Yundi Qian, Yunlu Li, Yuzi\nHe, Zach Rait, Zachary DeVito, Zef Rosnbrick, Zhaoduo Wen, Zhenyu Yang, Zhiwei Zhao, and Zhiyu Ma. 2024. The Llama 3 Herd of Models.\narXiv:2407.21783 [cs.AI] https://arxiv.org/abs/2407.21783\n[22] Xiaoxin He, Yijun Tian, Yifei Sun, Nitesh V Chawla, Thomas Laurent, Yann LeCun, Xavier Bresson, and Bryan Hooi. 2024. G-Retriever: Retrieval-\nAugment"
+    ],
+    "chunk_indices": [
+      23,
+      66,
+      209
+    ]
+  },
+  {
+    "question": "What is granularity-aware retrieval?",
+    "ground_truth": "Granularity-aware retrieval optimizes the unit of retrieval from full documents to fine-grained segments, exemplified by LongRAG, FILCO, and the Sufficient Context analysis framework.",
+    "answer": "Granularity‑aware retrieval is the practice of retrieving information at a fine‑grained level (e.g., individual documents) and evaluating each retrieved unit with respect to how well it supplies the needed context for generation.  In this approach the relevance of each document is measured with downstream task metrics, giving a “retrieval‑aware, document‑level granularity” that helps ensure the retrieved context is sufficient for accurate generation [Chunk 2].  The Sufficient Context analysis framework also emphasizes the need to check that retrieved contexts contain enough information, underscoring the importance of granular retrieval quality for system robustness [Chunk 1].",
+    "contexts": [
+      "allel, the Sufficient Context\nanalysis framework [34] offers a complementary lens, evaluating whether retrieved contexts contain enough information\nto support accurate generation, thereby highlighting the importance of granular retrieval quality for system robustness.\nEach of these patterns anchors its innovation in the retriever, preserving modularity and interpretability. However,\nthey also introduce trade-offs in latency, redundancy, and sensitivity to ambiguous or underspecified queries. Sec",
+      "dividually. The performance of each document, assessed via downstream task metrics, serves as a relevance label.\nThis method provides a retrieval-aware, document-level granularity and has shown significantly improved correlation\nwith actual RAG performance.\nINFO-RAG introduces an unsupervised training paradigm that improves the LLM’s ability to refine retrieved\ninformation under three scenarios: redundant, noisy, or insufficient context. By viewing the LLM as an “information\nrefiner,” it enables",
+      "earning\nmethods. In Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval (Boston, MA, USA)\n(SIGIR ’09). Association for Computing Machinery, New York, NY, USA, 758–759. doi:10.1145/1571941.1572114\n[14] Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano, Yoelle Maarek, Nicola Tonellotto, and Fabrizio Silvestri.\n2024. The Power of Noise: Redefining Retrieval for RAG Systems. In Proceedings of the 47t"
+    ],
+    "chunk_indices": [
+      27,
+      149,
+      184
+    ]
+  },
+  {
+    "question": "What is faithfulness-aware decoding?",
+    "ground_truth": "Faithfulness-aware decoding embeds mechanisms for self-reflection, verification, or correction during generation, such as SELF-RAG, SelfMem, and INFO-RAG.",
+    "answer": "Faithfulness‑aware decoding is a design pattern for language‑model generation that aims to curb hallucinations and improve factual grounding.  It does this by embedding mechanisms that let the model self‑reflect, verify, or correct its output during decoding — i.e., the model actively checks that what it is producing stays faithful to the underlying facts or retrieved information【Chunk 1】.",
+    "contexts": [
+      "to the language model.\nThese systems enhance output quality through mechanisms for self-verification, compression, and controlled generation.\nWe identify three recurring design patterns within this category: faithfulness-aware decoding, context compression and\nutility filtering, and retrieval-conditioned generation control.\nFaithfulness-Aware Decoding: To reduce hallucinations and improve factual grounding, several systems embed\nmechanisms for self-reflection, verification, or correction during ",
+      "intersection\nof useful and noisy information, compressing retrieved context into minimal, high-utility representations. These\napproaches are particularly effective in retrieval-heavy pipelines where context precision cannot be guaranteed.\nHallucination-Aware Decoding Constraints: To mitigate factual inaccuracies in generation, several systems in-\ntroduce decoding-time constraints or architectures designed to enforce grounding. RAGTruth [46] provides benchmarks\nand evaluation protocols for halluc",
+      " [71] further reduces latency by overlapping retrieval and generation. It incrementally processes\ntop-𝑘 candidates before retrieval completes, lowering time-to-first-token (TTFT) by 20–30%. However, it risks speculative\nhallucinations unless controlled by fallback mechanisms and selective decoding checkpoints. This line of work opens the\ndoor for future speculative decoding architectures—discussed in Section 8—that balance responsiveness and reliability\nin low-latency applications.\nCaching and r"
+    ],
+    "chunk_indices": [
+      29,
+      48,
+      72
+    ]
+  },
+  {
+    "question": "What is context compression and utility filtering?",
+    "ground_truth": "Context compression and utility filtering optimize retrieval inputs into denser or more structured forms to address context window limitations, including FiD-Light, xRAG, RAE, GenRT, and information bottleneck filtering.",
+    "answer": "Context compression refers to techniques that reshape or condense the retrieved material so that it fits within the model’s limited context window.  By turning the raw passages into denser or more‑structured representations—e.g., compressing encoder outputs across passages and pruning cross‑passage attention—systems can feed more information into the generator without exceeding length limits【Chunk 2】.  \n\nUtility filtering, on the other hand, means discarding parts of the retrieved text that are irrelevant or have low usefulness.  Methods such as FILCO (Filter Context) remove “low‑utility spans” from the passages before generation, which improves the faithfulness and efficiency of the resulting RAG output【Chunk 1】.",
+    "contexts": [
+      "m\nfull documents to fine-grained, semantically aligned segments. LongRAG [31] exemplifies this by retrieving compressed\nlong-context chunks, constructed through document grouping, to better exploit long-context language models. Similarly,\nFILCO (Filter Context) [69] enhances retrieval granularity by filtering irrelevant or low-utility spans from retrieved\npassages before generation, improving the faithfulness and efficiency of RAG outputs. In parallel, the Sufficient Context\nanalysis framework [",
+      "s\ndecouple output faithfulness from retrieval fidelity, enabling recovery even when retrieval is suboptimal.\nContext Compression and Utility Filtering: To address context window limitations, several systems optimize\nretrieval inputs into denser or more structured forms. FiD-Light [24], a streamlined variant of the Fusion-in-Decoder\n(FiD) architecture [27], improves decoding efficiency by compressing encoder outputs across retrieved passages and\npruning cross-passage attention without modifying r",
+      "allel, the Sufficient Context\nanalysis framework [34] offers a complementary lens, evaluating whether retrieved contexts contain enough information\nto support accurate generation, thereby highlighting the importance of granular retrieval quality for system robustness.\nEach of these patterns anchors its innovation in the retriever, preserving modularity and interpretability. However,\nthey also introduce trade-offs in latency, redundancy, and sensitivity to ambiguous or underspecified queries. Sec"
+    ],
+    "chunk_indices": [
+      26,
+      31,
+      27
+    ]
+  },
+  {
+    "question": "What is retrieval-guided generation?",
+    "ground_truth": "Retrieval-guided generation modulates generation based on retrieval metadata, task-specific cues, or agentic decision-making, exemplified by AU-RAG, RAG-Ex, R2AG, and Confidence-Calibrated RAG.",
+    "answer": "Retrieval‑guided generation is a workflow in which a **retriever** first processes a user’s query (often expanding it) and fetches relevant documents from external knowledge sources such as databases, APIs, or document stores. Those retrieved documents are then re‑ranked for relevance, and the top‑K results are supplied to a **generator** as factual context. The generator uses this retrieved information to synthesize its final output, grounding the generation in the retrieved material【Chunk 2】.",
+    "contexts": [
+      "a Obara, Masafumi Oyamada, Katsuhiko Hayashi,\nHidetaka Kamigaito, and Taro Watanabe. 2025. Understanding the Impact of Confidence in Retrieval Augmented Generation: A Case Study in the\nMedical Domain. arXiv:2412.20309 [cs.CL] https://arxiv.org/abs/2412.20309\n[49] Fabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani, Nicola De Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin,\nJean Maillard, Vassilis Plachouras, Tim Rocktäschel, and Sebastian Riedel. 2021. KILT: a Benchm",
+      "aitanya Sharma, Independent Researcher, United States.\nManuscript submitted to ACM 1\nRetrieval-Augmented Generation: A Survey 2\nFig. 1. Retrieval-Augmented Generation (RAG) workflow. A user query is processed by the retriever, which may perform\nquery expansion before retrieving documents from external knowledge sources (e.g., databases, APIs, or document stores). Retrieved\ndocuments are re-ranked by relevance, and the Top-K are passed to the generator as factual context. The generator synthesize",
+      "ot only on improving generation quality but also on designing principled, scalable, and interpretable evaluation\nstrategies that reflect real-world usage and complexities. To advance the field meaningfully, the community must\nprioritize the creation of standardized, efficient, and adaptive evaluation protocols that can serve both research and\nproduction contexts.\n7 Future Directions\nAs Retrieval-Augmented Generation (RAG) systems continue to evolve, a number of unresolved challenges remain that\n"
+    ],
+    "chunk_indices": [
+      242,
+      9,
+      165
+    ]
+  },
+  {
+    "question": "What is iterative or multi-round retrieval?",
+    "ground_truth": "Iterative or multi-round retrieval interleaves retrieval and generation across multiple reasoning steps for evidence refinement, including IM-RAG, GenGround, and G-Retriever.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      ", Kezhen Chen, Xiaoyuan Guo, Yawen Zhang, Jie Yang, and Yi Zhang. 2024. IM-RAG: Multi-Round Retrieval-Augmented\nGeneration Through Learning Inner Monologues. In Proceedings of the 47th International ACM SIGIR Conference on Research and Development in\nInformation Retrieval (Washington DC, USA) (SIGIR ’24). Association for Computing Machinery, New York, NY, USA, 730–740. doi:10.1145/3626772.\n3657760\n[81] Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan Salakhutdinov, and ",
+      "ncement\nRAG systems have increasingly adopted smarter retrieval strategies to mitigate inefficiencies such as redundant lookups,\nirrelevant context, and computational overhead. These improvements can be categorized into four major families:\nadaptive retrieval, multi-source retrieval, query refinement, and hybrid or structured retrieval. Each addresses a distinct\nbottleneck in the retrieval pipeline, offering trade-offs in latency, scalability, and faithfulness.\nAdaptive retrieval dynamically adj",
+      "earning\nmethods. In Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval (Boston, MA, USA)\n(SIGIR ’09). Association for Computing Machinery, New York, NY, USA, 758–759. doi:10.1145/1571941.1572114\n[14] Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano, Yoelle Maarek, Nicola Tonellotto, and Fabrizio Silvestri.\n2024. The Power of Noise: Redefining Retrieval for RAG Systems. In Proceedings of the 47t"
+    ],
+    "chunk_indices": [
+      275,
+      54,
+      184
+    ]
+  },
+  {
+    "question": "What is utility-driven joint optimization?",
+    "ground_truth": "Utility-driven joint optimization aligns retriever outputs with downstream generation utility through joint objectives or reinforcement learning, including Stochastic RAG, M-RAG, and MedGraphRAG.",
+    "answer": "Utility‑driven joint optimization refers to a class of frameworks that explicitly align the behavior of the retriever with the needs of the downstream generator by optimizing a shared utility objective. Rather than training the retriever and generator separately, these methods treat retrieval as part of an expected‑utility maximization problem and update both components together—often with reinforcement‑learning techniques such as REINFORCE—to ensure that the retrieved evidence best supports the final generation’s quality and factuality【Chunk 1】. Examples include Stochastic RAG, which optimizes retrieval and generation end‑to‑end for expected utility, and M‑RAG, which coordinates multiple retrievers and generators via multi‑agent reinforcement learning【Chunk 2】.",
+    "contexts": [
+      "ional answer first and then\nretrieving supporting evidence to substantiate or revise it—improving factuality and interpretability in multi-hop settings.\nG-Retriever [22] retrieves graph-structured subcomponents as generation unfolds, enhancing complex reasoning over\ntextual graphs.\nUtility-Driven Joint Optimization: Several frameworks seek to align retriever outputs with their downstream\nutility for generation through joint objectives or reinforcement learning. Stochastic RAG [84] treats retriev",
+      "ement learning. Stochastic RAG [84] treats retrieval as an\nexpected utility maximization problem, updating both retriever and generator end-to-end using REINFORCE-based\ngradients. M-RAG [70] applies multi-agent reinforcement learning, coordinating distributed retrievers and generators\nvia shared memory and task-specific roles. MedGraphRAG [72] integrates knowledge graphs into the joint learning loop,\nfacilitating domain-specific reasoning with structured priors. These systems improve factuality ",
+      "tion, computational efficiency, robustness to perturbations, and ranking precision.\nThis section delineates five core areas of optimization—retrieval, filtering, efficiency, robustness, and reranking—each\ncontributing to the development of more reliable and performant RAG systems, and collectively summarized in Table 1,\nwhich compares representative methods based on their mechanisms, strengths, limitations, and ideal use cases.\n4.1 Retrieval Enhancement\nRAG systems have increasingly adopted smar"
+    ],
+    "chunk_indices": [
+      39,
+      40,
+      53
+    ]
+  },
+  {
+    "question": "What is dynamic retrieval triggering?",
+    "ground_truth": "Dynamic retrieval triggering controls when and how to retrieve based on generation uncertainty, task complexity, or intermediate outputs, including DRAGIN, FLARE, SELF-ROUTE, AU-RAG, TA-ARE, and CRAG.",
+    "answer": "Dynamic retrieval triggering refers to a class of systems that **dynamically decide when (and how) to perform a retrieval step during generation**, basing that decision on signals such as generation uncertainty, task complexity, or intermediate outputs. For example, DRAGIN triggers retrieval at the token level using entropy‑based confidence signals, allowing the model to fetch evidence precisely when it is needed [Chunk 1].",
+    "contexts": [
+      "ructured priors. These systems improve factuality and answer consistency,\nparticularly in biomedical and enterprise domains.\nDynamic Retrieval Triggering: A growing class of systems dynamically controls when and how to retrieve, condi-\ntioned on generation uncertainty, task complexity, or intermediate outputs. DRAGIN (Dynamic Retrieval Augmented\nGeneration based on the Information Needs of LLMs) [61] triggers retrieval at the token level using entropy-based\nconfidence signals, while FLARE (Forwa",
+      "ms, offering\nempirical insights into performance, efficiency, and robustness.\nAdaptive Retrieval and Query Reformulation. Frameworks such as TA-ARE, FLARE, and IM-RAG demonstrate\nthat retrieval adaptivity is central to long-form and multi-hop reasoning. Ablating dynamic query triggers (e.g., forward-\nlooking or self-reflective prompts) consistently results in degraded factual accuracy and increased hallucinations,\nconfirming the value of retrieval-awareness throughout the generation process.\nFil",
+      "etween diverse retrieval sources and procedural knowledge. TA-ARE (Time-Aware Adaptive\nREtrieval) [86] introduces a retrieval trigger classifier that adaptively determines when retrieval is necessary and adjusts\nthe granularity of evidence based on query needs. A related approach, CRAG (Corrective RAG) [79], evaluates retrieved\nevidence quality before generation and dynamically decides whether to proceed with generation, re-trigger retrieval, or\ndecompose the input into simpler sub-queries. This"
+    ],
+    "chunk_indices": [
+      41,
+      139,
+      43
+    ]
+  },
+  {
+    "question": "What is noise-adaptive training?",
+    "ground_truth": "Noise-adaptive training makes RAG outputs resilient to degraded or spurious input evidence by training under perturbed, irrelevant, or misleading contexts, such as RAAT and Bottleneck Noise Filtering.",
+    "answer": "Noise‑adaptive training is a learning approach for retrieval‑augmented language models in which the model is deliberately trained on perturbed, irrelevant, or misleading retrieval contexts. By exposing the system to noisy, spurious, or adversarially manipulated evidence during training, it learns to remain robust and produce reliable outputs even when the input evidence is degraded or misleading【Chunk 1】【Chunk 3】.",
+    "contexts": [
+      "Adaptive Training Objectives: These systems aim to make RAG outputs resilient to degraded or spurious\ninput evidence by training under perturbed, irrelevant, or misleading contexts. RAAT [18] classifies retrieved passages\ninto relevant, irrelevant, or counterfactual categories and introduces an adversarial training objective to maximize worst-\ncase performance. Bottleneck Noise Filtering [89] applies information bottleneck theory to identify the intersection\nof useful and noisy information, comp",
+      ". Julians, Malta, 150–158. https://aclanthology.org/2024.eacl-demo.16/\n[18] Feiteng Fang, Yuelin Bai, Shiwen Ni, Min Yang, Xiaojun Chen, and Ruifeng Xu. 2024. Enhancing Noise Robustness of Retrieval-Augmented Language\nModels with Adaptive Adversarial Training. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1:\nLong Papers), Lun-Wei Ku, Andre Martins, and Vivek Srikumar (Eds.). Association for Computational Linguistics, Bangkok, Thailand, 10028–1",
+      "noisy, irrelevant,\nor adversarially manipulated retrieval contexts. Unlike models that optimize retrieval or generation under ideal\nassumptions, these systems explicitly address worst-case scenarios—such as hallucination under misleading evidence,\nretrieval failures, or corpus poisoning. We identify three major design strategies in this category: noise-adaptive training,\nhallucination-aware decoding constraints, and adversarial robustness.\nNoise-Adaptive Training Objectives: These systems aim to"
+    ],
+    "chunk_indices": [
+      47,
+      188,
+      46
+    ]
+  },
+  {
+    "question": "What is hallucination-aware decoding?",
+    "ground_truth": "Hallucination-aware decoding introduces decoding-time constraints or architectures to enforce grounding, including RAGTruth benchmarks, executable templates, RAG-Ex, and Confidence-Calibrated RAG.",
+    "answer": "Hallucination‑aware decoding refers to the use of decoding‑time constraints (or specially designed model architectures) that force the generated output to stay grounded in retrieved or factual information, thereby mitigating factual inaccuracies or “hallucinations” in the output [Chunk 1].",
+    "contexts": [
+      "intersection\nof useful and noisy information, compressing retrieved context into minimal, high-utility representations. These\napproaches are particularly effective in retrieval-heavy pipelines where context precision cannot be guaranteed.\nHallucination-Aware Decoding Constraints: To mitigate factual inaccuracies in generation, several systems in-\ntroduce decoding-time constraints or architectures designed to enforce grounding. RAGTruth [46] provides benchmarks\nand evaluation protocols for halluc",
+      "des benchmarks\nand evaluation protocols for hallucination detection, guiding system-level design. Structured retrieval-based approaches\nhave also been explored: one method [24] retrieves executable templates (e.g., JSON workflows) to constrain output\ngeneration, minimizing reliance on generative interpolation and reducing domain-specific hallucination. RAG-Ex [62]\nsimulates retrieval variability by injecting perturbed documents during training, improving robustness to inconsistent\nor adversarial",
+      " through\nSelf-Reflection. In The Twelfth International Conference on Learning Representations. https://openreview.net/forum?id=hSyW5go0v8\n[2] Orlando Ayala and Patrice Bechard. 2024. Reducing hallucination in structured outputs via Retrieval-Augmented Generation. In Proceedings\nof the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6:\nIndustry Track), Yi Yang, Aida Davani, Avi Sil, and Anoop Kumar (Eds.). Associa"
+    ],
+    "chunk_indices": [
+      48,
+      49,
+      174
+    ]
+  },
+  {
+    "question": "What is adversarial robustness and security in RAG?",
+    "ground_truth": "Adversarial robustness and security address vulnerabilities where adversarially poisoned passages act as semantic backdoors, as demonstrated by BadRAG and TrojanRAG.",
+    "answer": "Adversarial robustness and security in Retrieval‑Augmented Generation (RAG) refer to the system’s ability to resist and defend against deliberately malicious or misleading retrieved content.  Emerging research shows that when the retrieved passages are “poisoned” (i.e., crafted to contain adversarial cues), they can act as semantic back‑doors that force the language model to produce specific, often incorrect or harmful, outputs—even though the underlying base model is unchanged.  Examples such as BadRAG and TrojanRAG demonstrate how adversarially‑injected passages can trigger targeted behaviors, highlighting the need for security defenses that detect, mitigate, or block such attacks [Chunk 3].  \n\nIn short, adversarial robustness is the capability of a RAG system to remain accurate and reliable in the presence of adversarial or noisy retrievals, while security encompasses the methods and safeguards used to protect the retrieval pipeline from these attacks [Chunk 2][Chunk 3].",
+    "contexts": [
+      " they represent a move toward more scalable, accurate, and computationally efficient\nRAG systems.\n4.4 Enhancing Robustness\nRAG systems improve factual accuracy in language models by retrieving external information. However, they remain\nvulnerable to retrieval noise, hallucinations, and adversarial attacks. While past research has addressed these challenges\nseparately—such as noise resilience, hallucination control, and retrieval security—a unified perspective is essential. This\nsection groups ro",
+      "d perspective is essential. This\nsection groups robustness techniques into three areas: noise mitigation, hallucination reduction, and security defenses.\nEmpirical studies further support this need for a unified view; a recent study identifies seven recurrent failure\npoints in operational RAG systems, spanning retrieval errors, context consolidation failures, hallucinated outputs, and\nincomplete answers [4].\nNoise mitigation strategies target irrelevant, misleading, or adversarial content that c",
+      "mproving robustness to inconsistent\nor adversarial context. In high-stakes domains such as healthcare, Confidence-Calibrated RAG [48] explores how\ndocument ordering and prompt design affect both answer accuracy and model certainty.\nAdversarial Robustness and Security: Emerging work also highlights new vulnerabilities. BadRAG [78] and\nTrojanRAG [8] demonstrate that adversarially poisoned passages can serve as semantic backdoors, triggering spe-\ncific behaviors in LLM outputs even when base models"
+    ],
+    "chunk_indices": [
+      76,
+      77,
+      50
+    ]
+  },
+  {
+    "question": "What are the five core areas of RAG enhancement?",
+    "ground_truth": "The five core areas of optimization are retrieval, filtering, efficiency, robustness, and reranking.",
+    "answer": "The five core areas of RAG enhancement are **retrieval, filtering, efficiency, robustness, and reranking**【Chunk 1】.",
+    "contexts": [
+      "gmented Generation: A Survey 12\nTable 1. Summary of RAG System Enhancements. This table categorizes enhancements across five dimensions—retrieval, filtering,\nefficiency, robustness, and reranking. Each entry specifies the enhancement type, method, mechanism, key strengths, known\nlimitations, and ideal use cases.\nEnhancement\nType\nCategory Method Mechanism Strengths Limitations Best Use Case\nRetrieval\nAdaptive TA-ARE Dynamic confidence estima-\ntion\nReduces redundant retrieval Estimator latency Sho",
+      "view of evaluation practices in RAG systems.\n6.1 Evaluation Dimensions\nThe core dimensions [55] used to evaluate RAG systems include:\n(1) Context Relevance: Measures how pertinent the retrieved documents are to the input query.\n(2) Answer Faithfulness: Assesses whether the generated output remains grounded in the retrieved evidence.\n(3) Answer Relevance: Evaluates whether the output adequately addresses the user query.\nThese dimensions are interdependent: poor context relevance often cascades in",
+      "tural optimization in production RAG systems.\nRobustness and Security. Studies like BadRAG and TrojanRAG emphasize that security-focused ablations reveal\nnovel vulnerabilities. Even lightweight retrieval poisoning or trigger crafting can steer model outputs, while mitigation\nstrategies (e.g., summarization, distance thresholds) offer partial resilience but require further study.\nSynthesis. Ablation studies consistently reinforce that high-performing RAG frameworks are modular, with com-\nplementa"
+    ],
+    "chunk_indices": [
+      88,
+      145,
+      142
+    ]
+  },
+  {
+    "question": "What is adaptive retrieval?",
+    "ground_truth": "Adaptive retrieval dynamically adjusts when to retrieve based on model uncertainty or predictive confidence, using methods like TA-ARE, DRAGIN, and FLARE.",
+    "answer": "Adaptive retrieval is a strategy that lets a generation model decide **when** to issue a retrieval request based on its own internal signals—such as uncertainty or predictive confidence—rather than using a fixed rule. By using a learned estimator (e.g., the TA‑ARE model) to trigger look‑ups only when needed, it reduces redundant retrievals and improves efficiency, factual accuracy, and faithfulness of the generated output [Chunk 1][Chunk 3].",
+    "contexts": [
+      "d faithfulness.\nAdaptive retrieval dynamically adjusts when to retrieve based on model uncertainty or predictive confidence.\nTA-ARE replaces static thresholds with a learned estimator, reducing redundant retrievals by 14.9% in short-form tasks.\nDRAGIN takes this further by applying retrieval at the token level, using entropy signals to detect knowledge gaps and\ntriggering retrieval through a self-attentive query formulation process. Though it improves multi-hop QA precision,\nDRAGIN introduces no",
+      "ncement\nRAG systems have increasingly adopted smarter retrieval strategies to mitigate inefficiencies such as redundant lookups,\nirrelevant context, and computational overhead. These improvements can be categorized into four major families:\nadaptive retrieval, multi-source retrieval, query refinement, and hybrid or structured retrieval. Each addresses a distinct\nbottleneck in the retrieval pipeline, offering trade-offs in latency, scalability, and faithfulness.\nAdaptive retrieval dynamically adj",
+      "ms, offering\nempirical insights into performance, efficiency, and robustness.\nAdaptive Retrieval and Query Reformulation. Frameworks such as TA-ARE, FLARE, and IM-RAG demonstrate\nthat retrieval adaptivity is central to long-form and multi-hop reasoning. Ablating dynamic query triggers (e.g., forward-\nlooking or self-reflective prompts) consistently results in degraded factual accuracy and increased hallucinations,\nconfirming the value of retrieval-awareness throughout the generation process.\nFil"
+    ],
+    "chunk_indices": [
+      55,
+      54,
+      139
+    ]
+  },
+  {
+    "question": "What is multi-source retrieval?",
+    "ground_truth": "Multi-source retrieval targets adaptability across evolving corpora or specialized domains, exemplified by AU-RAG and SimRAG.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      "high-stakes conditions where factual errors can be consequential.\nCross-corpus and federated retrieval are explored in FeB4RAG [68], a benchmark constructed from 16 BEIR sub-\ncollections. It evaluates federated retrieval through 790 conversational queries with LLM-graded relevance judgments\nand quantifies the impact of resource selection and result merging strategies. This benchmark surfaces key risks in\nmulti-source RAG pipelines, especially retrieval inconsistency and hallucination amplificati",
+      "emini 1.5:\nUnlocking multimodal understanding across millions of tokens of context. CoRR abs/2403.05530 (2024). https://doi.org/10.48550/arXiv.2403.05530\n[54] Stephen Robertson, Hugo Zaragoza, et al. 2009. The probabilistic relevance framework: BM25 and beyond. Foundations and Trends® in Information\nRetrieval 3, 4 (2009), 333–389.\n[55] Jon Saad-Falcon, Omar Khattab, Christopher Potts, and Matei Zaharia. 2024. ARES: An Automated Evaluation Framework for Retrieval-Augmented\nGeneration Systems. In ",
+      "aitanya Sharma, Independent Researcher, United States.\nManuscript submitted to ACM 1\nRetrieval-Augmented Generation: A Survey 2\nFig. 1. Retrieval-Augmented Generation (RAG) workflow. A user query is processed by the retriever, which may perform\nquery expansion before retrieving documents from external knowledge sources (e.g., databases, APIs, or document stores). Retrieved\ndocuments are re-ranked by relevance, and the Top-K are passed to the generator as factual context. The generator synthesize"
+    ],
+    "chunk_indices": [
+      158,
+      248,
+      9
+    ]
+  },
+  {
+    "question": "What is query refinement in RAG retrieval enhancement?",
+    "ground_truth": "Query refinement modifies ambiguous or underspecified queries to enhance retrieval relevance, using techniques like RQ-RAG and R2AG.",
+    "answer": "Query refinement is one of the four main families of retrieval‑enhancement techniques used in Retrieval‑Augmented Generation. It focuses on improving or re‑formulating the original query so that the retrieval step can fetch more relevant and useful documents, thereby addressing a specific bottleneck in the retrieval pipeline [Chunk 1].",
+    "contexts": [
+      "ncement\nRAG systems have increasingly adopted smarter retrieval strategies to mitigate inefficiencies such as redundant lookups,\nirrelevant context, and computational overhead. These improvements can be categorized into four major families:\nadaptive retrieval, multi-source retrieval, query refinement, and hybrid or structured retrieval. Each addresses a distinct\nbottleneck in the retrieval pipeline, offering trade-offs in latency, scalability, and faithfulness.\nAdaptive retrieval dynamically adj",
+      "gmented Generation: A Survey 12\nTable 1. Summary of RAG System Enhancements. This table categorizes enhancements across five dimensions—retrieval, filtering,\nefficiency, robustness, and reranking. Each entry specifies the enhancement type, method, mechanism, key strengths, known\nlimitations, and ideal use cases.\nEnhancement\nType\nCategory Method Mechanism Strengths Limitations Best Use Case\nRetrieval\nAdaptive TA-ARE Dynamic confidence estima-\ntion\nReduces redundant retrieval Estimator latency Sho",
+      "tion, computational efficiency, robustness to perturbations, and ranking precision.\nThis section delineates five core areas of optimization—retrieval, filtering, efficiency, robustness, and reranking—each\ncontributing to the development of more reliable and performant RAG systems, and collectively summarized in Table 1,\nwhich compares representative methods based on their mechanisms, strengths, limitations, and ideal use cases.\n4.1 Retrieval Enhancement\nRAG systems have increasingly adopted smar"
+    ],
+    "chunk_indices": [
+      54,
+      88,
+      53
+    ]
+  },
+  {
+    "question": "What are hybrid and structured retrieval approaches?",
+    "ground_truth": "Hybrid and structured retrieval integrates unstructured and structured sources, including M-RAG, KRAGEN, Dual-Pathway KG-RAG, Graph RAG, Customer Service QA, and Doan et al.'s lightweight hybrid strategy.",
+    "answer": "I cannot answer this based on the provided documents.",
+    "contexts": [
+      "decompose the input into simpler sub-queries. This corrective mechanism positions CRAG within the hybrid class, as it\ntightly coordinates retrieval assessment with adaptive generation pathways under uncertainty.\nThese architectures reflect a broader trend toward treating retrieval as a controllable, contextualized act rather than\na fixed preprocessing step. Their strength lies in adaptivity, coordination, and the capacity to handle under-specified\nor evolving queries. However, they introduce new",
+      "ncement\nRAG systems have increasingly adopted smarter retrieval strategies to mitigate inefficiencies such as redundant lookups,\nirrelevant context, and computational overhead. These improvements can be categorized into four major families:\nadaptive retrieval, multi-source retrieval, query refinement, and hybrid or structured retrieval. Each addresses a distinct\nbottleneck in the retrieval pipeline, offering trade-offs in latency, scalability, and faithfulness.\nAdaptive retrieval dynamically adj",
+      "trieval for RAG Systems. In Proceedings of the 47th International ACM SIGIR Conference on Research and\nDevelopment in Information Retrieval (Washington DC, USA) (SIGIR ’24). Association for Computing Machinery, New York, NY, USA, 719–729.\ndoi:10.1145/3626772.3657834\n[15] Nguyen Nam Doan, Aki Härmä, Remzi Celebi, and Valeria Gottardo. 2024. A Hybrid Retrieval Approach for Advancing Retrieval-Augmented\nGeneration Systems. In Proceedings of the 7th International Conference on Natural Language and S"
+    ],
+    "chunk_indices": [
+      44,
+      54,
+      185
+    ]
+  },
+  {
+    "question": "What are lexical filters in RAG?",
+    "ground_truth": "Lexical filters such as FILCO apply word overlap and statistical relevance scoring (STRINC and CXMI metrics), removing low-relevance passages and reducing hallucinations by up to 64% while improving EM by +8.6.",
+    "answer": "Lexical filters are one of the three main categories of filtering techniques used in retrieval‑augmented generation. They rely on lexical‑level or statistical cues (such as word overlap, term frequencies, or other surface‑form statistics) to pick out documents that are contextually appropriate and to discard irrelevant, redundant, or noisy passages before generation【Chunk 1】.",
+    "contexts": [
+      " through Filtering\nDespite advances in retrieval models, RAG systems often integrate irrelevant, redundant, or semantically noisy docu-\nments that degrade generation quality. Filtering techniques aim to reduce hallucinations and improve answer relevance\nby selecting only contextually appropriate content. These methods vary in supervision, granularity, and efficiency, and\ncan be categorized into three groups: lexical/statistical filters, information-theoretic optimizers, and self-supervised\npassa",
+      "tivity to ambiguous or underspecified queries. Sec-\ntion 4 elaborates on how downstream enhancements—such as reranking, adaptive filtering, and utility-based context\nselection—further address these limitations.\n3.2 Generator-Based RAG Systems\nGenerator-based RAG systems concentrate architectural innovation on the decoding process, assuming the retrieved\ncontent is sufficiently relevant and shifting the burden of factual grounding and integration to the language model.\nThese systems enhance outpu",
+      "mechanisms. This survey aims to consolidate current knowledge in RAG research and serve\nas a foundation for the next generation of retrieval-augmented language modeling systems.\nCCS Concepts: • Information systems → Retrieval models and ranking; Evaluation of retrieval results; Information retrieval\nquery processing; Retrieval tasks and goals; Document representation.\nAdditional Key Words and Phrases: Retrieval-Augmented Generation, Query Reformulation, Context Filtering, Reranking, Multi-hop\nRe"
+    ],
+    "chunk_indices": [
+      63,
+      28,
+      4
+    ]
+  },
+  {
+    "question": "What is information-theoretic filtering?",
+    "ground_truth": "Information-theoretic methods like IB Filtering use the information bottleneck framework to retain only high-utility input features while discarding noise, improving EM by +3.2 with a 2.5% compression ratio.",
+    "answer": "Information‑theoretic filtering refers to methods that apply principles from the information‑bottleneck framework to a retrieval‑augmented generation pipeline.  By modelling the filtering step as an information‑bottleneck problem, these methods keep only the input features that provide high utility for the downstream task while discarding noisy or low‑utility content.  This approach—exemplified by IB Filtering—aims to preserve the most informative passages, improve answer exact‑match scores, and achieve a compact representation despite its computational cost【Chunk 2】【Chunk 3】.",
+    "contexts": [
+      "ique Hoste, Alessandro Lenci, Sakriani Sakti, and Nianwen Xue (Eds.). ELRA and ICCL, Torino, Italia,\n16263–16273. https://aclanthology.org/2024.lrec-main.1413/\n[89] Kun Zhu, Xiaocheng Feng, Xiyuan Du, Yuxuan Gu, Weijiang Yu, Haotian Wang, Qianglong Chen, Zheng Chu, Jingchang Chen, and Bing Qin. 2024.\nAn Information Bottleneck Perspective for Effective Noise Filtering on Retrieval-Augmented Generation. In Proceedings of the 62nd Annual Meeting\nof the Association for Computational Linguistics (Vol",
+      "on-theoretic optimizers, and self-supervised\npassage scoring.\nLexical filters such as FILCO apply word overlap and statistical relevance scoring. Using STRINC and CXMI metrics,\nFILCO removes low-relevance passages and reduces hallucinations by up to 64%, improving EM by +8.6. However, its\nreliance on lexical similarity limits its adaptability across domains and query styles.\nInformation-theoretic methods like IB Filtering [89] use principles from the information bottleneck framework\nto retain on",
+      " the information bottleneck framework\nto retain only high-utility input features while discarding noise. Though computation-heavy, IB Filtering improves\nEM by +3.2 with a 2.5% compression ratio, offering a balance between precision and conciseness. Similarly, Stochastic\nFiltering models retrieval as an expected utility maximization problem and re-ranks passages based on marginal value,\nachieving consistent retrieval effectiveness gains with minimal retriever changes.\nSelf-supervised methods like"
+    ],
+    "chunk_indices": [
+      283,
+      64,
+      65
+    ]
+  },
+  {
+    "question": "What are self-supervised filtering methods?",
+    "ground_truth": "Self-supervised methods like SEER and RAG-Ex use internal feedback signals to filter noisy retrievals; SEER improves F1 by 13.5% with a 9.25x context length reduction, and RAG-Ex aligns with human-assessed faithfulness 76.9% of the time.",
+    "answer": "Self‑supervised filtering methods are techniques that rely on internal, label‑free feedback signals to prune or re‑rank retrieved passages rather than on manually annotated relevance labels. In practice they generate their own pseudo‑relevance judgments or compare generation outcomes to decide which passages are useful. Examples from the provided text include:\n\n* **SEER** – uses label‑free training to produce pseudo‑relevance judgments, cutting the context length by about 9.25 × and boosting F1 by 13.5 %【Chunk 3】.  \n* **RAG‑Ex** – perturbs retrieved passages, runs the generation model on each, and keeps the passages that yield the most semantically consistent outputs, achieving ≈ 76.9 % agreement with human‑assessed faithfulness【Chunk 3】.\n\nThese methods filter noisy retrievals without requiring external supervision, making them model‑agnostic but often computationally intensive.",
+    "contexts": [
+      " the information bottleneck framework\nto retain only high-utility input features while discarding noise. Though computation-heavy, IB Filtering improves\nEM by +3.2 with a 2.5% compression ratio, offering a balance between precision and conciseness. Similarly, Stochastic\nFiltering models retrieval as an expected utility maximization problem and re-ranks passages based on marginal value,\nachieving consistent retrieval effectiveness gains with minimal retriever changes.\nSelf-supervised methods like",
+      "on-theoretic optimizers, and self-supervised\npassage scoring.\nLexical filters such as FILCO apply word overlap and statistical relevance scoring. Using STRINC and CXMI metrics,\nFILCO removes low-relevance passages and reduces hallucinations by up to 64%, improving EM by +8.6. However, its\nreliance on lexical similarity limits its adaptability across domains and query styles.\nInformation-theoretic methods like IB Filtering [89] use principles from the information bottleneck framework\nto retain on",
+      "al retriever changes.\nSelf-supervised methods like SEER and RAG-Ex use internal feedback signals to filter noisy retrievals. SEER\napplies label-free training and generates pseudo-relevance judgments, improving F1 by 13.5% and achieving a 9.25×\nreduction in context length. RAG-Ex perturbs retrieved passages and compares generation outcomes, selecting those\nthat maximize semantic consistency. It aligns with human-assessed faithfulness 76.9% of the time and is model-agnostic,\nthough computationally"
+    ],
+    "chunk_indices": [
+      65,
+      64,
+      66
+    ]
+  },
+  {
+    "question": "What are the three key areas of reranking enhancement?",
+    "ground_truth": "Reranking enhancement advances across three key areas: adaptive reranking, unified pipelines, and fusion-based reranking.",
+    "answer": "The literature groups reranking improvements into three main focus areas:\n\n1. **Adaptive reranking** – methods that dynamically change how many documents are reranked according to the complexity of the query [Chunk 1].  \n2. **Fusion‑based reranking** – strategies that combine evidence from multiple query variants (e.g., RAG‑Fusion, reciprocal‑rank fusion) to make the final ranking more robust [Chunk 2].  \n3. **Unified reranking pipelines** – architectures that integrate retrieval, document ranking, and answer generation into a single model, eliminating separate ranking modules [Chunk 3].",
+    "contexts": [
+      " reranking.\nAdaptive reranking methods dynamically adjust the number of documents reranked based on query complexity.\nRLT [44] uses ranked list truncation to improve MRR/nDCG while reducing retrieval noise by 15%. ToolRerank further\nadapts reranking depth based on familiarity with seen vs. unseen tools, boosting recall by 12% in hierarchical retrieval\ntasks. These methods optimize computation by avoiding unnecessary reranking in low-complexity scenarios.\nUnified reranking pipelines combine retri",
+      "e the\noverhead of separate ranking modules and increase retrieval consistency.\nFusion-based reranking strategies aggregate evidence from multiple query variants to improve answer robustness.\nRAG-Fusion generates multiple subqueries and applies reciprocal rank fusion, improving answer accuracy by 9%. R2AG\nrefines these rankings iteratively, reducing irrelevant retrievals by 15% through recursive feedback. These models are\nespecially effective for multi-hop and ambiguous tasks.\nReranking methods s",
+      "enarios.\nUnified reranking pipelines combine retrieval, document ranking, and generation within a single architecture.\nRankRAG fine-tunes a language model to jointly score documents and generate answers, improving MRR@10 by 7.8%\nwhile reducing latency. uRAG extends this to multiple tasks—like QA and fact verification—using shared reranking\nlogic and user-feedback signals, improving cross-task generalization by 8% MRR@10. These approaches eliminate the\noverhead of separate ranking modules and inc"
+    ],
+    "chunk_indices": [
+      84,
+      86,
+      85
+    ]
+  }
+]
