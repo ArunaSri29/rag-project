@@ -1,0 +1,10 @@
+{
+  "mode": "dense",
+  "judge_model": "openai/gpt-oss-120b (Groq)",
+  "generator_model": "openai/gpt-oss-120b (Groq)",
+  "n_questions": 30,
+  "batches_done": {
+    "batch_0_faithfulness": 0.5389,
+    "batch_0_context_recall": 0.3333
+  }
+}
