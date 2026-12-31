@@ -32,7 +32,7 @@ print(f"Total valid dense outputs available: {len(all_valid)}")
 # Batch 0: indices 0..9   (questions 1-10)
 # Batch 1: indices 10..19 (questions 11-20)
 # Batch 2: indices 20..29 (questions 21-30)
-BATCH_INDEX = 0
+BATCH_INDEX = 1
 BATCH_SIZE = 10
 
 start = BATCH_INDEX * BATCH_SIZE
