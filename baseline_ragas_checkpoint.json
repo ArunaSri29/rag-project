@@ -5,6 +5,8 @@
   "n_questions": 30,
   "batches_done": {
     "batch_0_faithfulness": 0.5389,
-    "batch_0_context_recall": 0.3333
+    "batch_0_context_recall": 0.3333,
+    "batch_1_faithfulness": 0.8496,
+    "batch_1_context_recall": 0.2222
   }
 }
